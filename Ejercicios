@@ -63,5 +63,5 @@ stock. */
 select prod_codigo, prod_detalle, min(item_precio) as precio_minimo,max(item_precio) as precio_maximo, 
 		str((max(item_precio) - min(item_precio))/ min(item_precio) * 100,6,2) as porcentaje_Dif
 from Producto join item_factura on prod_codigo = item_producto
-where prod_codigo in (select distinct stoc_producto from stock where stoc_cantidad > 0)
+where prod_codigo in (select distinct stoc_producto from stock group by stoc_producto having sum(stoc_cantidad) > 0)
 group by prod_codigo, prod_detalle
